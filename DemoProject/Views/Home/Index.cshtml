@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Questions</h1>
+    <div class="custom-vstack" data-bind="foreach: questions">
+        <div class="custom-hstack">
+            <span data-bind="text: Text, attr: { title: Hint }"></span>
+            <div data-bind="visible: showAnswer">
+                <span data-bind="text: Answer"></span>
+            </div>
+            <button data-bind="text: showAnswer() ? 'Hide Answer' : 'Show Answer', click: toggleAnswer"></button>
+        </div>
+    </div>
+    
+</div>
+
+@section pagescripts {
+    <script src="~/js/viewModels/question.js"></script>
+}
